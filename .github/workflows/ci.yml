@@ -38,7 +38,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@1.88.0
+      - uses: dtolnay/rust-toolchain@1.120.0
         with:
           targets: x86_64-pc-windows-msvc, i686-pc-windows-msvc
       - run: cargo test --locked --target x86_64-pc-windows-msvc
