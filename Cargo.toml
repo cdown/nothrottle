@@ -13,9 +13,10 @@ license = "MIT"
 include = ["/src", "/res", "/build.rs", "/README.md", "/docs/nothrottle.png", "/LICENSE"]
 
 [target.'cfg(windows)'.dependencies]
-corelayout = { version = "0.1.0", default-features = false }
-lunette = { version = "0.2.1", default-features = false }
-windows = { version = "0.62.2", default-features = false, features = [
+corelayout = { version = "0.1.1", default-features = false }
+lunette = { version = "0.3.0", default-features = false }
+windows = { version = "0.101.0", default-features = false, features = [
+    "std",
     "Win32_Foundation",
     "Win32_System_Power",
     "Win32_System_Registry",
@@ -25,7 +26,7 @@ windows = { version = "0.62.2", default-features = false, features = [
 ] }
 
 [target.'cfg(windows)'.dev-dependencies]
-lunette = { version = "0.2.1", default-features = false, features = ["testing"] }
+lunette = { version = "0.3.0", default-features = false, features = ["testing"] }
 
 [build-dependencies]
 embed-resource = { version = "3.0.11", default-features = false }
