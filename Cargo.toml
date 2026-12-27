@@ -15,7 +15,7 @@ include = ["/src", "/res", "/build.rs", "/README.md", "/docs/nothrottle.png", "/
 [target.'cfg(windows)'.dependencies]
 corelayout = { version = "0.1.0", default-features = false }
 lunette = { version = "0.2.1", default-features = false }
-windows = { version = "0.62.2", default-features = false, features = [
+windows = { version = "0.101.0", default-features = false, features = [
     "Win32_Foundation",
     "Win32_System_Power",
     "Win32_System_Registry",
