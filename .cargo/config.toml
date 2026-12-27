@@ -1,0 +1,3 @@
+[target.'cfg(all(windows, target_env = "msvc"))']
+# The standalone exe should work without the VC++ redistributable.
+rustflags = ["-C", "target-feature=+crt-static"]

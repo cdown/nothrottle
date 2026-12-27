@@ -1,0 +1,52 @@
+[package]
+name = "nothrottle"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+authors = ["Chris Down <chris@chrisdown.name>"]
+description = "Limit CPU clocks, control turbo boost and choose which cores run threads on Windows"
+repository = "https://github.com/cdown/nothrottle"
+readme = "README.md"
+keywords = ["windows", "cpu", "power", "turbo", "scheduling"]
+categories = ["gui", "os::windows-apis"]
+license = "MIT"
+include = ["/src", "/res", "/build.rs", "/README.md", "/docs/nothrottle.png", "/LICENSE"]
+
+[target.'cfg(windows)'.dependencies]
+corelayout = { version = "0.1.0", default-features = false }
+lunette = { version = "0.2.1", default-features = false }
+windows = { version = "0.62.2", default-features = false, features = [
+    "Win32_Foundation",
+    "Win32_System_Power",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+] }
+
+[target.'cfg(windows)'.dev-dependencies]
+lunette = { version = "0.2.1", default-features = false, features = ["testing"] }
+
+[build-dependencies]
+embed-resource = { version = "3.0.11", default-features = false }
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[lints.rust]
+missing_docs = "deny"
+missing_debug_implementations = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+# Only the modules that call Windows APIs need unsafe code.
+unsafe_code = "deny"
+
+[lints.clippy]
+missing_safety_doc = "deny"
+allow_attributes_without_reason = "deny"
+undocumented_unsafe_blocks = "deny"
+multiple_unsafe_ops_per_block = "deny"
+pedantic = { level = "deny", priority = -1 }

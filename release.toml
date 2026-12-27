@@ -1,0 +1,3 @@
+pre-release-commit-message = "release: {{version}}"
+tag-name = "{{version}}"
+tag-message = "{{version}}"
